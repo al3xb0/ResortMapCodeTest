@@ -1,0 +1,331 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, 'Palatino Linotype', serif;
+  background: #d9bc87;
+  background-image:
+    radial-gradient(ellipse at 20% 30%, rgba(255,240,200,0.5) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(180,140,80,0.4) 0%, transparent 50%);
+  color: #2c1d0e;
+  min-height: 100vh;
+}
+
+.app-shell {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.app-shell h1 {
+  margin: 0;
+  font-size: 1.8rem;
+  color: #3d2507;
+  text-shadow: 1px 1px 0 rgba(255,255,255,0.4);
+  letter-spacing: 0.03em;
+}
+
+.resort-map-grid {
+  display: grid;
+  gap: 2px;
+  width: fit-content;
+  padding: 12px;
+  border-radius: 6px;
+  background: #c9a85c;
+  border: 3px solid #8b6520;
+  box-shadow:
+    4px 4px 16px rgba(0,0,0,0.35),
+    inset 0 0 30px rgba(0,0,0,0.08);
+}
+
+.map-tile {
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: block;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.map-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  image-rendering: pixelated;
+  display: block;
+}
+
+.map-tile.tile-cabana {
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.1s;
+  position: relative;
+  z-index: 0;
+}
+
+.map-tile.tile-cabana:hover:not(.is-booked) {
+  filter: brightness(1.15) drop-shadow(0 0 4px rgba(200, 100, 0, 0.7));
+  transform: scale(1.12);
+  z-index: 1;
+}
+
+.map-tile.tile-cabana.is-booked {
+  filter: grayscale(1) opacity(0.4) sepia(0.3);
+  cursor: not-allowed;
+  position: relative;
+}
+
+.map-tile.tile-cabana.is-booked::after {
+  content: '✕';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: rgba(180, 40, 20, 0.75);
+  font-weight: 900;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(60, 35, 5, 0.5);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  z-index: 100;
+}
+
+.modal-card {
+  width: min(420px, 100%);
+  background: #fdf3d8;
+  border: 2px solid #8b6520;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+}
+
+.modal-card h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #3d2507;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.booking-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  color: #4a3010;
+  font-weight: 600;
+}
+
+.booking-form input {
+  border: 1.5px solid #a07838;
+  border-radius: 6px;
+  background: #fff8e8;
+  color: #2c1d0e;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.booking-form input:focus {
+  outline: none;
+  border-color: #6b4410;
+  box-shadow: 0 0 0 3px rgba(139, 101, 32, 0.2);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.modal-actions button,
+.confirmation-banner button {
+  border: 1.5px solid #8b6520;
+  border-radius: 6px;
+  padding: 7px 14px;
+  background: #8b6520;
+  color: #fdf3d8;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  transition: background 0.15s;
+}
+
+.modal-actions button:hover,
+.confirmation-banner button:hover {
+  background: #6b4c14;
+}
+
+.modal-actions button[type='button']:first-child {
+  background: transparent;
+  color: #6b4410;
+  border-color: rgba(139, 101, 32, 0.5);
+}
+
+.modal-actions button[type='button']:first-child:hover {
+  background: rgba(139, 101, 32, 0.12);
+}
+
+.error-text {
+  color: #b53a1a;
+  font-size: 0.88rem;
+}
+
+.confirmation-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(80, 140, 60, 0.2);
+  border: 1.5px solid #5a8c3c;
+  border-radius: 8px;
+  padding: 10px 14px;
+  color: #2a5018;
+}
+
+.toast-notification {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(60, 30, 8, 0.92);
+  color: #fdf3d8;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+  pointer-events: none;
+  z-index: 200;
+  white-space: nowrap;
+  animation: toast-in 0.2s ease;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0);    }
+}
+
+/* ── Map legend ──────────────────────────────────────────── */
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding: 10px 14px;
+  background: rgba(255, 248, 220, 0.7);
+  border: 1.5px solid #c9a85c;
+  border-radius: 6px;
+  width: fit-content;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: #3d2507;
+}
+
+.legend-icon {
+  width: 28px;
+  height: 28px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.legend-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.legend-booked img {
+  filter: grayscale(1) opacity(0.4) sepia(0.3);
+}
+
+.legend-booked-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  color: rgba(180, 40, 20, 0.8);
+  font-weight: 900;
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* ── Loading skeleton ────────────────────────────────────── */
+.loading-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  background: #c9a85c;
+  border: 3px solid #8b6520;
+  border-radius: 6px;
+  width: fit-content;
+  box-shadow: 4px 4px 16px rgba(0,0,0,0.35);
+}
+
+.skeleton-row {
+  display: flex;
+  gap: 2px;
+}
+
+.skeleton-tile {
+  width: 40px;
+  height: 40px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #d9bc87 25%, #e8d09a 50%, #d9bc87 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ── Error card ──────────────────────────────────────────── */
+.error-card {
+  padding: 16px 20px;
+  background: rgba(181, 58, 26, 0.1);
+  border: 1.5px solid #b53a1a;
+  border-radius: 8px;
+  color: #7a1f0a;
+  max-width: 480px;
+}
+
+.error-card strong {
+  display: block;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.error-card p {
+  margin: 0;
+  font-size: 0.9rem;
+}
